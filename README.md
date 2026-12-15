@@ -21,9 +21,20 @@ Automated **Playwright + TypeScript** test suite written in **TypeScript (`stric
 ## 3. Quick Start
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/LuHoangHieu/pw-practice-e2e.git
 cd pw-practice-e2e
 npm ci
+```
+
+### Target App Setup (`pw-practice-app`)
+
+This suite tests the local Angular app `pw-practice-app` at `http://localhost:4200` (unless `BASE_URL` in `.env` points elsewhere):
+
+```bash
+git clone https://github.com/bondar-artem/pw-practice-app.git ../pw-practice-app
+cd ../pw-practice-app
+npm ci --legacy-peer-deps
+npx ng serve
 ```
 
 Create your local `.env` from `.env.example` (never commit `.env`):
@@ -37,7 +48,7 @@ Create your local `.env` from `.env.example` (never commit `.env`):
   Copy-Item .env.example .env
   ```
 
-Install Playwright browsers:
+Install Playwright browsers (or set `PLAYWRIGHT_CHANNEL=chrome` in `.env` to use system Chrome):
 
 ```bash
 npx playwright install
@@ -63,14 +74,17 @@ pw-practice-e2e/
 
 ## 5. Running Tests
 
-| Goal                | Command                |
-| :------------------ | :--------------------- |
-| Typecheck           | `npm run typecheck`    |
-| Lint                | `npm run lint`         |
-| Formatting check    | `npm run format:check` |
-| Run full suite      | `npm test`             |
-| Run `@smoke` subset | `npm run test:smoke`   |
-| Interactive UI      | `npm run test:ui`      |
+| Goal                  | Command                |
+| :-------------------- | :--------------------- |
+| Typecheck             | `npm run typecheck`    |
+| Lint                  | `npm run lint`         |
+| Formatting check      | `npm run format:check` |
+| Auto-format           | `npm run format`       |
+| List discovered tests | `npm run test:list`    |
+| Run full suite        | `npm test`             |
+| Run `@smoke` subset   | `npm run test:smoke`   |
+| Run headed mode       | `npm run test:headed`  |
+| Interactive UI        | `npm run test:ui`      |
 
 ## 6. Reports & Failure Diagnostics
 

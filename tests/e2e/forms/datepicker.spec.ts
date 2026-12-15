@@ -45,8 +45,7 @@ test.describe('Forms - Datepicker', () => {
       await expect(datepickerPage.calendarHeaderButton).toBeVisible();
 
       // Min/max picker restricts selection to +/-5 days from today, leaving other month days disabled
-      const disabledCount = await datepickerPage.disabledDayCells.count();
-      expect(disabledCount).toBeGreaterThan(0);
+      await expect(datepickerPage.disabledDayCells.first()).toBeVisible();
     },
   );
 });

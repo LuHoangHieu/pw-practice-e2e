@@ -58,19 +58,28 @@ export class ToastrPage extends BasePage {
 
   async selectPosition(position: ToastPosition): Promise<void> {
     await this.positionSelect.click();
-    await this.page.locator('nb-option', { hasText: position }).click();
+    await this.page
+      .locator('nb-option')
+      .filter({ hasText: new RegExp(`^\\s*${position}\\s*$`, 'i') })
+      .click();
   }
 
   async selectToastType(type: ToastType): Promise<void> {
     await this.typeSelect.click();
-    await this.page.locator('nb-option', { hasText: type }).click();
+    await this.page
+      .locator('nb-option')
+      .filter({ hasText: new RegExp(`^\\s*${type}\\s*$`, 'i') })
+      .click();
   }
 
   async setCheckbox(label: string, checked: boolean): Promise<void> {
     const checkbox = this.configCard.getByRole('checkbox', { name: label, exact: true });
     const isChecked = await checkbox.isChecked();
     if (isChecked !== checked) {
-      await this.configCard.locator('nb-checkbox', { hasText: label }).click();
+      await this.configCard
+        .locator('nb-checkbox')
+        .filter({ hasText: new RegExp(`^\\s*${label}\\s*$`, 'i') })
+        .click();
     }
   }
 

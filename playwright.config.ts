@@ -1,12 +1,12 @@
 import { defineConfig, devices, type ReporterDescription } from '@playwright/test';
 import dotenv from 'dotenv';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const isCI = !!process.env.CI;
 const isGitHubActions = !!process.env.GITHUB_ACTIONS;
 const isSharded = process.env.PLAYWRIGHT_SHARDED === 'true';
-const baseURL = process.env.BASE_URL ?? 'http://localhost:4200';
+const baseURL = process.env.BASE_URL || 'http://localhost:4200';
 
 const ciReporters: ReporterDescription[] = [
   ...(isSharded
@@ -38,8 +38,8 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        // Local Windows Application Control blocks downloaded ms-playwright binaries; use system Chrome locally.
-        channel: isCI ? undefined : 'chrome',
+        // Default to bundled Chromium so every clone works out of the box; set PLAYWRIGHT_CHANNEL=chrome locally if needed.
+        channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
       },
     },
   ],
