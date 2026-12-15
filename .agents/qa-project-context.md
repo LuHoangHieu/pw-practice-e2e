@@ -1,7 +1,7 @@
 # QA Project Context
 
 - **Project Name:** `pw-practice-e2e`
-- **Updated At:** `2026-12-11`
+- **Updated At:** `2026-12-15`
 - **Maturity Level:** `team-ready`
 
 ## Stack & Runtime Lock

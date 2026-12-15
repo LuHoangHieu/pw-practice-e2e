@@ -1,5 +1,7 @@
 # pw-practice-e2e
 
+[![Playwright Tests](https://github.com/LuHoangHieu/pw-practice-e2e/actions/workflows/playwright.yml/badge.svg)](https://github.com/LuHoangHieu/pw-practice-e2e/actions/workflows/playwright.yml)
+
 Automated **Playwright + TypeScript** test suite written in **TypeScript (`strict: true`)** for `pw-practice-app`.
 
 ## 1. Tech Stack & Scope
@@ -7,8 +9,8 @@ Automated **Playwright + TypeScript** test suite written in **TypeScript (`stric
 - **Framework / Runner:** Playwright Test
 - **Language:** TypeScript (`strict: true`)
 - **Primary Reporting:** Playwright HTML Report + Trace Viewer
-- **Target Under Test:** `http://localhost:4200` (starting with Smart Table at `/pages/tables/smart-table`)
-- **CI/CD:** GitHub Actions (`.github/workflows/playwright.yml`)
+- **Target Under Test:** `http://localhost:4200` (Smart Table, Modal & Overlays: Dialog & Toastr, Forms: Datepicker)
+- **CI/CD:** GitHub Actions (`.github/workflows/playwright.yml`, PR/push + nightly schedule)
 
 ## 2. Prerequisites
 
