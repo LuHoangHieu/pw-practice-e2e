@@ -1,4 +1,5 @@
 name: Playwright Tests
+run-name: Playwright (${{ github.event_name }}) - ${{ github.head_ref || github.ref_name }} #${{ github.run_number }}
 
 on:
   push:
@@ -72,7 +73,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.test.outcome != 'skipped' }}
         with:
-          name: playwright-report
+          name: playwright-report-${{ github.event_name }}-run${{ github.run_number }}-att${{ github.run_attempt }}
           path: playwright-report/
           if-no-files-found: ignore
           retention-days: 14
@@ -81,7 +82,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: ${{ failure() && steps.test.outcome != 'skipped' }}
         with:
-          name: test-results
+          name: test-results-${{ github.event_name }}-run${{ github.run_number }}-att${{ github.run_attempt }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
