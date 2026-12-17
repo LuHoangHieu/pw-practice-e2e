@@ -69,11 +69,24 @@ jobs:
           BASE_URL: ${{ secrets.BASE_URL || 'http://localhost:4200' }}
         run: npx playwright test --project=chromium
 
+      - name: Set report metadata
+        if: ${{ !cancelled() && steps.test.outcome != 'skipped' }}
+        shell: bash
+        run: |
+          echo "RUN_TS=$(TZ='Asia/Ho_Chi_Minh' date +'%Y-%m-%d_%Hh%M')" >> "$GITHUB_ENV"
+          case "${{ github.event_name }}" in
+            workflow_dispatch) TRIGGER="manual" ;;
+            schedule) TRIGGER="sched" ;;
+            pull_request) TRIGGER="pr" ;;
+            *) TRIGGER="${{ github.event_name }}" ;;
+          esac
+          echo "RUN_TRIGGER=$TRIGGER" >> "$GITHUB_ENV"
+
       - name: Upload Playwright report
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.test.outcome != 'skipped' }}
         with:
-          name: playwright-report-${{ github.event_name }}-run${{ github.run_number }}-att${{ github.run_attempt }}
+          name: pw-report_${{ env.RUN_TS }}_${{ env.RUN_TRIGGER }}_run${{ github.run_number }}-try${{ github.run_attempt }}
           path: playwright-report/
           if-no-files-found: ignore
           retention-days: 14
@@ -82,7 +95,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: ${{ failure() && steps.test.outcome != 'skipped' }}
         with:
-          name: test-results-${{ github.event_name }}-run${{ github.run_number }}-att${{ github.run_attempt }}
+          name: pw-failures_${{ env.RUN_TS }}_${{ env.RUN_TRIGGER }}_run${{ github.run_number }}-try${{ github.run_attempt }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
